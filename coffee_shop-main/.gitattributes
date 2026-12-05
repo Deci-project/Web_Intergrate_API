@@ -1,3 +1,27 @@
 /gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
+# Frontend
+*.html linguist-detectable=true
+*.css linguist-detectable=true
+*.js linguist-detectable=true
+*.ts linguist-detectable=true
+
+# Backend - Python
+*.py linguist-detectable=true
+
+# Backend - Java / Spring Boot
+*.java linguist-detectable=true
+
+# Configuration
+*.json linguist-detectable=true
+*.xml linguist-detectable=true
+*.yml linguist-detectable=true
+*.yaml linguist-detectable=true
+*.properties linguist-detectable=true
+*.gradle linguist-detectable=true
+*.gradle.kts linguist-detectable=true
+
+# Build tools
+*.sh linguist-detectable=true
+*.sql linguist-detectable=true
