@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Liv Menghanrith | Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        /* Reset and base styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            min-height: 80px;
+        }
+
+        .navbar-brand {
+            color: #333 !important;
+            font-weight: 500;
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.2s ease;
+            margin-right: 15px;
+        }
+
+        /* Navigation links */
+        .navbar-nav .nav-link {
+            color: #555 !important;
+            font-weight: 400;
+            font-size: 1.1rem;
+            padding: 8px 16px !important;
+            margin: 0 5px;
+            transition: color 0.2s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #000 !important;
+        }
+
+        /* Dropdown styling */
+        .dropdown-toggle::after {
+            margin-left: 8px;
+            vertical-align: middle;
+            color: #777;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            min-width: 180px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            color: #555;
+            padding: 10px 20px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #000;
+            padding-left: 25px;
+        }
+
+        .dropdown-item i {
+            color: #777;
+            font-size: 1.1rem;
+            width: 24px;
+        }
+
+        /* ===== FIXED MOBILE STYLES ===== */
+        @media (max-width: 991.98px) {
+            .navbar {
+                min-height: 70px;
+                padding: 10px 0;
+            }
+
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .navbar-brand img {
+                height: 45px;
+                width: 45px;
+                margin-right: 10px;
+            }
+
+            /* Fix for mobile menu - make it slide from right */
+            .navbar-collapse {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                padding: 80px 20px 20px;
+                transition: right 0.3s ease;
+                z-index: 9999;
+                display: block !important;
+                overflow-y: auto;
+            }
+
+            .navbar-collapse.show {
+                right: 0;
+            }
+
+            /* Overlay when menu is open */
+            .navbar-collapse.show::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            /* Style the menu items in mobile */
+            .navbar-nav {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 15px 0 !important;
+                border-bottom: 1px solid #eee;
+                margin: 0;
+                font-size: 1.1rem;
+                display: block;
+            }
+
+            /* Dropdown in mobile */
+            .dropdown-menu {
+                box-shadow: none;
+                padding-left: 15px;
+                background: #fafafa;
+                border-radius: 0;
+                margin: 5px 0 10px;
+                border: none;
+            }
+
+            .dropdown-item {
+                padding: 12px 15px;
+                border-bottom: 1px solid #e5e5e5;
+            }
+
+            .dropdown-item:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-item:hover {
+                background: transparent;
+                padding-left: 20px;
+            }
+
+            /* Style the toggler button */
+            .navbar-toggler {
+                border: none;
+                padding: 8px 12px;
+                z-index: 10000;
+                position: relative;
+            }
+
+            .navbar-toggler:focus {
+                box-shadow: none;
+            }
+
+            /* Close button when menu is open */
+            .navbar-toggler[aria-expanded="true"] {
+                position: relative;
+                z-index: 10001;
+            }
+
+            .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333'%3e%3cpath d='M.293.293a1 1 0 011.414 0L8 6.586 14.293.293a1 1 0 111.414 1.414L9.414 8l6.293 6.293a1 1 0 01-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 01-1.414-1.414L6.586 8 .293 1.707a1 1 0 010-1.414z'/%3e%3c/svg%3e");
+            }
+        }
+
+        /* Desktop styles */
+        @media (min-width: 992px) {
+            .navbar-brand img {
+                height: 50px;
+                width: 50px;
+            }
+
+            .navbar-nav {
+                align-items: center;
+            }
+
+            .nav-link {
+                position: relative;
+            }
+
+            .nav-link.active::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 16px;
+                right: 16px;
+                height: 2px;
+                background-color: #333;
+            }
+        }
+
+        /* Footer styling */
+        .custom-footer {
+            background-color: #f8f9fa !important;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        .footer-link {
+            color: #666 !important;
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: #000 !important;
+        }
+
+        /* Add padding to body when menu is open to prevent scrolling */
+        body.menu-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR WITH RIGHT SIDE MENU ON MOBILE ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+
+    <!-- Logo + Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='images/logo.png') }}"
+             alt="Liv Menghanrith"
+             height="50"
+             width="50"
+             class="rounded-circle"
+             style="object-fit: cover;">
+        Liv Menghanrith
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarContent"
+            aria-controls="navbarContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links - Will slide from right on mobile -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+        <ul class="navbar-nav">
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('about') }}">About</a>
+            </li>
+
+            <!-- Projects Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#"
+                   id="projectsDropdown"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                   Projects
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="projectsDropdown">
+                    <li>
+                        <a class="dropdown-item" href="{{ url_for('projectsGD') }}">
+                            <i class="bi bi-palette me-2"></i>Graphic Design
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="{{ url_for('projectsWD') }}">
+                            <i class="bi bi-code-slash me-2"></i>Web Development
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </li>
+
+        </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ================= PAGE CONTENT ================= -->
+<div class="container py-4 py-md-5">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="custom-footer py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <div class="footer-social mb-3">
+                    <a href="https://t.me/rith_4u" target="_blank" class="footer-link text-decoration-none mx-3">
+                        <i class="bi bi-telegram me-1"></i>
+                        <span>Telegram</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/share/18Ay51nBwv/?mibextid=wwXIfr"
+                       target="_blank" class="footer-link text-decoration-none mx-3">
+                        <i class="bi bi-facebook me-1"></i>
+                        <span>Facebook</span>
+                    </a>
+
+                    <a href="mailto:lmengnharith@gmail.com" class="footer-link text-decoration-none mx-3">
+                        <i class="bi bi-envelope-fill me-1"></i>
+                        <span>Email</span>
+                    </a>
+                </div>
+                <div class="footer-bottom">
+                    <p class="small text-muted mb-0">© 2026 Liv Menghanrith. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get elements
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.getElementById('navbarContent');
+    const body = document.body;
+
+    // Handle menu open/close
+    if (navbarToggler && navbarCollapse) {
+        navbarToggler.addEventListener('click', function() {
+            const isExpanded = this.getAttribute('aria-expanded') === 'true';
+
+            if (!isExpanded) {
+                // Opening menu
+                body.classList.add('menu-open');
+            } else {
+                // Closing menu
+                body.classList.remove('menu-open');
+            }
+        });
+    }
+
+    // Close menu when clicking a link (mobile)
+    const navLinks = document.querySelectorAll('.nav-link:not(.dropdown-toggle)');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (window.innerWidth < 992) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                if (bsCollapse) {
+                    bsCollapse.hide();
+                    body.classList.remove('menu-open');
+                }
+            }
+        });
+    });
+
+    // Handle dropdown in mobile
+    if (window.innerWidth < 992) {
+        const dropdownToggle = document.querySelector('.dropdown-toggle');
+        if (dropdownToggle) {
+            dropdownToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdownMenu = this.nextElementSibling;
+
+                if (dropdownMenu) {
+                    if (dropdownMenu.style.display === 'block') {
+                        dropdownMenu.style.display = 'none';
+                    } else {
+                        dropdownMenu.style.display = 'block';
+                    }
+                }
+            });
+        }
+    }
+
+    // Set active link
+    const currentPage = window.location.pathname.split('/').pop() || 'home';
+    const navLinksAll = document.querySelectorAll('.navbar-nav .nav-link');
+
+    navLinksAll.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.includes(currentPage)) {
+            link.classList.add('active');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

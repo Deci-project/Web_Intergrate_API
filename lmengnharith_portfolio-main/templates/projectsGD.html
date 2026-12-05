@@ -1,0 +1,600 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Graphic Design Section */
+    .gd-section {
+        padding: 60px 5%;
+        background: linear-gradient(135deg, #f9fafc 0%, #ffffff 100%);
+        min-height: 100vh;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+        color: #1a1a1a;
+        position: relative;
+        display: inline-block;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #007bff, #00d2ff);
+        border-radius: 2px;
+    }
+
+    .gd-intro {
+        text-align: center;
+        margin: 40px auto 50px;
+        max-width: 800px;
+    }
+
+    .gd-intro h3 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 15px;
+    }
+
+    .gd-intro p {
+        color: #636e72;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .sub-title {
+        margin: 60px 0 30px;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #2d3436;
+        position: relative;
+        padding-left: 20px;
+    }
+
+    .sub-title::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 5px;
+        height: 30px;
+        background: linear-gradient(180deg, #007bff, #00d2ff);
+        border-radius: 3px;
+    }
+
+    /* Grid Layout */
+    .gd-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    /* Image Container */
+    .image-container {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        aspect-ratio: 16/9;
+        background: #f0f2f5;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .image-container:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 45px rgba(0,123,255,0.15);
+    }
+
+    .gd-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .image-container:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Image Overlay */
+    .image-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        color: white;
+        padding: 20px;
+        transform: translateY(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .image-container:hover .image-overlay {
+        transform: translateY(0);
+    }
+
+    .image-overlay p {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    /* Category Badge */
+    .category-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(255,255,255,0.95);
+        color: #007bff;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        z-index: 2;
+    }
+
+    /* Special styling for specific images */
+    .gd-grid img[alt="Insurance Poster"] {
+        object-position: center;
+    }
+
+    /* Loading Animation */
+    .image-container {
+        animation: fadeInUp 0.6s ease forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Stagger animation for grid items */
+    .gd-grid .image-container:nth-child(1) { animation-delay: 0.1s; }
+    .gd-grid .image-container:nth-child(2) { animation-delay: 0.2s; }
+    .gd-grid .image-container:nth-child(3) { animation-delay: 0.3s; }
+    .gd-grid .image-container:nth-child(4) { animation-delay: 0.4s; }
+    .gd-grid .image-container:nth-child(5) { animation-delay: 0.5s; }
+    .gd-grid .image-container:nth-child(6) { animation-delay: 0.6s; }
+    .gd-grid .image-container:nth-child(7) { animation-delay: 0.7s; }
+    .gd-grid .image-container:nth-child(8) { animation-delay: 0.8s; }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .gd-section {
+            padding: 40px 15px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .gd-intro h3 {
+            font-size: 1.5rem;
+        }
+
+        .gd-intro p {
+            font-size: 1rem;
+            padding: 0 15px;
+        }
+
+        .sub-title {
+            font-size: 1.5rem;
+            margin: 40px 0 20px;
+        }
+
+        .gd-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .image-container {
+            aspect-ratio: 4/3;
+        }
+
+        .image-overlay {
+            transform: translateY(0);
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            padding: 15px;
+        }
+
+        .category-badge {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+        }
+    }
+
+    /* Tablet Responsive */
+    @media (min-width: 769px) and (max-width: 1024px) {
+        .gd-section {
+            padding: 50px 20px;
+        }
+
+        .gd-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .image-container {
+            aspect-ratio: 4/3;
+        }
+    }
+
+    /* Desktop Large */
+    @media (min-width: 1400px) {
+        .gd-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    /* Filter Buttons (Optional Enhancement) */
+    .filter-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 40px 0;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 8px 20px;
+        border: 2px solid #e0e0e0;
+        border-radius: 30px;
+        background: transparent;
+        color: #666;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #007bff;
+        border-color: #007bff;
+        color: white;
+    }
+
+    /* Lightbox Modal (Optional) */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        padding-top: 50px;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        overflow: auto;
+    }
+
+    .modal-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 8px;
+    }
+
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .close-modal:hover {
+        color: #007bff;
+    }
+
+    /* Category Sections */
+    .category-section {
+        margin-bottom: 60px;
+    }
+</style>
+
+<section class="gd-section">
+    <h1 class="section-title">Graphic Design Portfolio</h1>
+
+    <!-- Filter Buttons (Optional) -->
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="poster">Posters</button>
+        <button class="filter-btn" data-filter="calendar">Calendar</button>
+        <button class="filter-btn" data-filter="card">ID Cards</button>
+    </div>
+
+    <div class="gd-intro">
+        <h3>Poster & Media Design</h3>
+        <p>Designed promotional posters and branding materials using Adobe Photoshop, Illustrator, and InDesign. Each piece showcases creativity and attention to detail.</p>
+    </div>
+
+    <!-- Poster Projects -->
+    <div class="category-section" data-category="poster">
+        <h3 class="sub-title">🎨 Poster Designs</h3>
+        <div class="gd-grid poster-grid">
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/tra.jpg') }}" alt="tra Poster">
+                <div class="image-overlay">
+                    <p>Travel Poster • Canva</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/tra2.jpg') }}" alt="tra2 Poster">
+                <div class="image-overlay">
+                    <p>Travel Poster • Canva</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/meak.jpg') }}" alt="Khmer Poster">
+                <div class="image-overlay">
+                    <p>Khmer Traditional Poster • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/burger.png') }}" alt="Burger Poster">
+                <div class="image-overlay">
+                    <p>Burger Promotional Poster • Illustrator</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/sampo.png') }}" alt="Shampoo Poster">
+                <div class="image-overlay">
+                    <p>Shampoo Advertisement • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/fanta.png') }}" alt="Fanta Poster">
+                <div class="image-overlay">
+                    <p>Fanta Drink Poster • Illustrator</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/esur2.jpg') }}" alt="Insurance Poster">
+                <div class="image-overlay">
+                    <p>Insurance Ad Design • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/esur.png') }}" alt="Insurance Poster 2">
+                <div class="image-overlay">
+                    <p>Insurance Campaign • InDesign</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/car.png') }}" alt="Car Poster">
+                <div class="image-overlay">
+                    <p>Automotive Ad • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Poster</span>
+                <img src="{{ url_for('static', filename='artwork/car2.jpg') }}" alt="Car2 Poster">
+                <div class="image-overlay">
+                    <p>Luxury Car Poster • Illustrator</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Calendar Section -->
+    <div class="category-section" data-category="calendar">
+        <h3 class="sub-title">📅 Calendar Design</h3>
+        <div class="gd-grid">
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Calendar</span>
+                <img src="{{ url_for('static', filename='artwork/celender.png') }}" alt="Calendar Design">
+                <div class="image-overlay">
+                    <p>2024 Calendar • Adobe InDesign</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ID Card & Cards Section -->
+    <div class="category-section" data-category="card">
+        <h3 class="sub-title">🆔 ID Card & Certificate Design</h3>
+        <div class="gd-grid">
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">ID Card</span>
+                <img src="{{ url_for('static', filename='artwork/cardid.png') }}" alt="Card ID">
+                <div class="image-overlay">
+                    <p>Student ID Card • Illustrator</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">ID Card</span>
+                <img src="{{ url_for('static', filename='artwork/id1.png') }}" alt="ID Design 1">
+                <div class="image-overlay">
+                    <p>Corporate ID Design • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">ID Card</span>
+                <img src="{{ url_for('static', filename='artwork/id2.png') }}" alt="ID Design 2">
+                <div class="image-overlay">
+                    <p>Employee ID Card • InDesign</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Business Card</span>
+                <img src="{{ url_for('static', filename='artwork/card1.png') }}" alt="Card 1">
+                <div class="image-overlay">
+                    <p>Business Card Set • Illustrator</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Business Card</span>
+                <img src="{{ url_for('static', filename='artwork/card2.png') }}" alt="Card 2">
+                <div class="image-overlay">
+                    <p>Modern Business Card • Photoshop</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Certificate</span>
+                <img src="{{ url_for('static', filename='artwork/sermi1.png') }}" alt="Certificate 1">
+                <div class="image-overlay">
+                    <p>Certificate of Achievement • InDesign</p>
+                </div>
+            </div>
+
+            <div class="image-container" onclick="openModal(this)">
+                <span class="category-badge">Certificate</span>
+                <img src="{{ url_for('static', filename='artwork/sermi2.png') }}" alt="Certificate 2">
+                <div class="image-overlay">
+                    <p>Recognition Certificate • Illustrator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+</section>
+
+<script>
+// Filter functionality
+document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+
+        const filter = this.dataset.filter;
+        const sections = document.querySelectorAll('.category-section');
+
+        if (filter === 'all') {
+            sections.forEach(section => section.style.display = 'block');
+        } else {
+            sections.forEach(section => {
+                if (section.dataset.category === filter) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    });
+});
+
+// Lightbox modal
+function openModal(element) {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const img = element.querySelector('img');
+
+    modal.style.display = 'block';
+    modalImg.src = img.src;
+
+    // Close when clicking outside the image
+    modal.onclick = function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+
+    // Add keyboard support
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+}
+
+function closeModal() {
+    document.getElementById('imageModal').style.display = 'none';
+}
+
+// Lazy loading for images
+document.addEventListener('DOMContentLoaded', function() {
+    const images = document.querySelectorAll('.image-container img');
+
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src || img.src;
+                observer.unobserve(img);
+            }
+        });
+    });
+
+    images.forEach(img => imageObserver.observe(img));
+});
+
+// Add loading animation on scroll
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px 50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+document.querySelectorAll('.image-container').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    observer.observe(el);
+});
+</script>
+{% endblock %}

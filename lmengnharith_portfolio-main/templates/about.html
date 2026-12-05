@@ -1,0 +1,419 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="about-section py-5">
+
+    <h1 class="about-title text-center mb-5 display-4 fw-bold">About Me</h1>
+
+    <div class="about-container">
+        <div class="row g-4">
+            <!-- Left Sidebar -->
+            <div class="col-lg-4">
+                <div class="about-left">
+
+                    <!-- Profile Card -->
+                    <div class="card profile-card border-0 shadow-sm mb-4">
+                        <div class="card-body text-center p-4">
+                            <div class="profile-image-wrapper mb-3">
+                                <img src="{{ url_for('static', filename='profile2.jpg') }}"
+                                     alt="Liv Mengnharith"
+                                     class="rounded-circle img-fluid"
+                                     style="width: 180px; height: 180px; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            </div>
+                            <h3 class="fw-bold mb-1">Liv Mengnharith</h3>
+                            <p class="role text-primary mb-3">MIS Student & Web Developer</p>
+
+                            <!-- Social Links -->
+                            <div class="social-links d-flex justify-content-center gap-3">
+                                <a href="https://t.me/rith_4u" class="text-decoration-none text-muted" target="_blank">
+                                    <i class="bi bi-telegram fs-5"></i>
+                                </a>
+                                <a href="https://www.facebook.com/share/18Ay51nBwv/" class="text-decoration-none text-muted" target="_blank">
+                                    <i class="bi bi-facebook fs-5"></i>
+                                </a>
+                                <a href="mailto:lmengnharith@gmail.com" class="text-decoration-none text-muted">
+                                    <i class="bi bi-envelope fs-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">
+                                <i class="bi bi-mortarboard-fill me-2 text-primary"></i>Education
+                            </h3>
+                            <div class="timeline-item mb-3">
+                                <p class="mb-1"><strong>Bachelor of MIS</strong></p>
+                                <p class="text-muted mb-1">SETEC Institute (2022–2024)</p>
+                                <small class="text-secondary">Current Student</small>
+                            </div>
+                            <div class="timeline-item mb-3">
+                                <p class="mb-1"><strong>High School Diploma</strong></p>
+                                <p class="text-muted mb-1">Prek Sleng High School (2022)</p>
+                            </div>
+                            <div class="timeline-item">
+                                <p class="mb-1"><strong>Secondary Education</strong></p>
+                                <p class="text-muted mb-1">Boeung Kroung Secondary (2017–2019)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Languages Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">
+                                <i class="bi bi-translate me-2 text-primary"></i>Languages
+                            </h3>
+                            <div class="d-flex flex-wrap gap-3">
+                                <span class="badge bg-light text-dark p-3">🇰🇭 Khmer (Native)</span>
+                                <span class="badge bg-light text-dark p-3">🇬🇧 English (Professional)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold mb-3">
+                                <i class="bi bi-people-fill me-2 text-primary"></i>Soft Skills
+                            </h3>
+                            <div class="skills-tags">
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Communication</span>
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Teamwork</span>
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Problem Solving</span>
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Time Management</span>
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Adaptability</span>
+                                <span class="badge bg-light text-dark p-2 me-2 mb-2">Creativity</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="col-lg-8">
+                <div class="about-right">
+
+                    <!-- Professional Summary -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-bold mb-3">
+                                <i class="bi bi-person-badge-fill me-2 text-primary"></i>Professional Summary
+                            </h2>
+                            <p class="lead mb-0">
+                                I am a 4th-year Management Information Systems student seeking an internship opportunity.
+                                Passionate about web development, graphic design, and solving real-world problems through technology.
+                                Eager to apply my technical skills and creativity in a professional environment.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-bold mb-4">
+                                <i class="bi bi-gear-fill me-2 text-primary"></i>Technical Skills
+                            </h2>
+                            <div class="skills-grid">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Programming</strong>
+                                            <span class="text-secondary">Java, C#, Python, Dart</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Web Development</strong>
+                                            <span class="text-secondary">HTML, CSS, JS, PHP, Laravel, Flask</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Database</strong>
+                                            <span class="text-secondary">MySQL, SQL Server</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Systems</strong>
+                                            <span class="text-secondary">Windows, Ubuntu Server</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Tools</strong>
+                                            <span class="text-secondary">Git, GitHub, MS Office</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="skill-item p-3 bg-light rounded">
+                                            <strong class="d-block mb-2">Graphic Design</strong>
+                                            <span class="text-secondary">PS, AI, InDesign, Pr, AE, C4D</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Experience -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h2 class="h4 fw-bold mb-4">
+                                <i class="bi bi-briefcase-fill me-2 text-primary"></i>Project Experience
+                            </h2>
+
+                            <div class="project-item mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="project-icon me-3">
+                                        <i class="bi bi-cart4 fs-2 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h5 fw-bold mb-2">E-Commerce Website</h4>
+                                        <p class="text-secondary mb-2">Built an academic e-commerce system using Laravel, Flask & MySQL.</p>
+                                        <div class="tech-stack">
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">Laravel</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">Flask</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">MySQL</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-item">
+                                <div class="d-flex align-items-start">
+                                    <div class="project-icon me-3">
+                                        <i class="bi bi-palette-fill fs-2 text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h5 fw-bold mb-2">Poster & Media Design</h4>
+                                        <p class="text-secondary mb-2">Designed promotional posters using Adobe Photoshop & Illustrator.</p>
+                                        <div class="tech-stack">
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">Photoshop</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">Illustrator</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary me-2">InDesign</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call to Action -->
+                    <div class="card border-0 shadow-sm bg-primary bg-opacity-10">
+                        <div class="card-body p-4 text-center">
+                            <h3 class="h5 fw-bold mb-3">Looking for an Internship Opportunity</h3>
+                            <p class="mb-3">I'm currently seeking an internship to apply my skills and learn from industry professionals.</p>
+                            <a href="{{ url_for('contact') }}" class="btn btn-primary px-4 py-2">
+                                <i class="bi bi-envelope-paper-fill me-2"></i>Contact Me
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Custom CSS for About Page -->
+<style>
+.about-section {
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.about-title {
+    color: #2d3436;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.about-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #007bff, #00d2ff);
+    border-radius: 2px;
+}
+
+/* Card hover effects */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px !important;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* Profile image */
+.profile-image-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-image-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #007bff;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.profile-image-wrapper:hover::after {
+    opacity: 1;
+}
+
+/* Timeline items */
+.timeline-item {
+    position: relative;
+    padding-left: 20px;
+    border-left: 3px solid #e9ecef;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #007bff;
+    border: 3px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Skills tags */
+.skills-tags .badge {
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.skills-tags .badge:hover {
+    background-color: #007bff !important;
+    color: white !important;
+    transform: scale(1.05);
+}
+
+/* Skill items */
+.skill-item {
+    border-radius: 10px !important;
+    transition: all 0.2s ease;
+    height: 100%;
+}
+
+.skill-item:hover {
+    background-color: #007bff !important;
+    color: white;
+}
+
+.skill-item:hover .text-secondary {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+/* Project items */
+.project-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(0,123,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-stack .badge {
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .about-section {
+        padding: 20px 15px;
+    }
+
+    .about-title {
+        font-size: 2rem;
+    }
+
+    .profile-image-wrapper img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .skill-item {
+        padding: 15px !important;
+    }
+
+    .project-item .d-flex {
+        flex-direction: column;
+    }
+
+    .project-icon {
+        margin-bottom: 15px;
+        margin-right: 0 !important;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+}
+
+/* Tablet Responsive */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .about-container {
+        padding: 0 20px;
+    }
+
+    .skills-grid .row {
+        --bs-gutter-y: 15px;
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+</style>
+{% endblock %}
