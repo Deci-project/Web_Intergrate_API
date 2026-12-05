@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org">
+	
+<head th:replace="~{base :: head}"></head>
+
+<body>
+ 	<!-- Navbar Start -->
+	<div th:replace="~{base :: navbar}"></div>
+
+    <!-- Page Header Start -->
+	<div th:replace="~{base :: header(text='Booked Success')}"></div>
+    <!-- Page Header End -->
+
+    <!-- Success Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="section-title">
+                <h1 class="text-primary text-uppercase" style="letter-spacing: 5px;">Booked Successfully</h1>
+                <div class="row justify-content-center">
+				    <div class="col-lg-8 py-0 py-lg-5 text-center">
+				        <h3 class="mb-3" style="letter-spacing: 5px;">Thank You...!</h3>
+				        <p class="lead" th:text="${message}">Your reservation has been received successfully.</p>
+				    </div>
+				</div>
+            </div>
+            
+            <!-- Booking Details Card - Only show if booking exists -->
+            <div th:if="${booking != null}" class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-primary shadow-lg">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h4 class="mb-0"><i class="fa fa-check-circle mr-2"></i>Booking Confirmation</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="booking-detail-item mb-3">
+							            <h6 class="text-primary mb-1"><i class="fa fa-id-card mr-2"></i>Booking ID</h6>
+							            <p class="mb-0" th:text="${booking.id}">Booking ID</p>
+							        </div>
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-user mr-2"></i>Name</h6>
+                                        <p class="mb-0" th:text="${booking.name}">Customer Name</p>
+                                    </div>
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-phone mr-2"></i>Phone Number</h6>
+                                        <p class="mb-0" th:text="${booking.phoneNumber}">Phone Number</p>
+                                    </div>
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-envelope mr-2"></i>Email</h6>
+                                        <p class="mb-0" th:text="${booking.email}">Email Address</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-calendar mr-2"></i>Booking Date</h6>
+                                        <p class="mb-0" th:text="${booking.bookingDate}">Date</p>
+                                    </div>
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-clock mr-2"></i>Booking Time</h6>
+                                        <p class="mb-0" th:text="${booking.bookingTime}">Time</p>
+                                    </div>
+                                    <div class="booking-detail-item mb-3">
+                                        <h6 class="text-primary mb-1"><i class="fa fa-users mr-2"></i>Number of Persons</h6>
+                                        <p class="mb-0" th:text="${booking.persons}">Persons</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Additional Info -->
+                            <div class="alert alert-info mt-4">
+                                <h6 class="alert-heading"><i class="fa fa-info-circle mr-2"></i>Important Information</h6>
+                                <p class="mb-0 small">
+                                    Please arrive 15 minutes before your booking time. 
+                                    We look forward to serving you!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Show error message if booking is null -->
+            <div th:if="${booking == null}" class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="alert alert-warning text-center">
+                        <h4><i class="fa fa-exclamation-triangle mr-2"></i>No Booking Details Found</h4>
+                        <p>We couldn't retrieve your booking details. Please contact support.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-8 text-center">
+                    <div class="btn-group" role="group">
+                        <a th:href="@{/reservation}" class="btn btn-primary btn-lg px-4">
+                            <i class="fa fa-plus mr-2"></i>Make Another Reservation
+                        </a>
+                        <a th:href="@{/}" class="btn btn-outline-primary btn-lg px-4 ml-2">
+                            <i class="fa fa-home mr-2"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Success End -->
+
+    <!-- Footer Start -->
+    <div th:replace="~{base :: footer}"></div>
+    <!-- Footer End -->
+
+    <!-- Script Start -->
+    <div th:replace="~{base :: script}"></div>
+    <!-- Script End -->
+    
+    <!-- Additional Styles -->
+    <style>
+        .booking-detail-item {
+            padding: 15px;
+            border-radius: 8px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        
+        .booking-detail-item h6 {
+            font-weight: 600;
+        }
+        
+        .booking-detail-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        .card {
+            border-radius: 15px;
+            border: 2px solid #007bff;
+        }
+        
+        .card-header {
+            border-radius: 13px 13px 0 0 !important;
+            padding: 20px;
+        }
+        
+        .btn-group .btn {
+            border-radius: 8px;
+            margin: 0 5px;
+        }
+        
+        .shadow-lg {
+            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+        }
+        
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn-group .btn {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</body>
+</html>
